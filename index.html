@@ -459,6 +459,33 @@
                 font-size: 1.6rem;
             }
         }
+        /* Agrega esto en tu sección de estilos */
+        .btn-personaliza {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            margin: 15px auto;
+        }
+
+        .btn-personaliza:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 57, 125, 0.3);
+        }
+
+        .btn-personaliza i {
+            font-size: 1.2em;
+        }
     </style>
 </head>
 <body>
@@ -529,7 +556,11 @@
                 
             </div>
         </section>
-
+        <section class="intro visible" id="inicio">
+            <a href="https://anibalhc.github.io/sencial-aroma-arte-velas/personalizacion.html" class="btn btn-personaliza" style="margin-top: 20px;">
+                            <i class="fas fa-magic"></i> Personaliza tu Vela Ideal
+                        </a>
+        </section>
         <hr class="section-divider">
 
         <!-- Sección Nosotros -->
