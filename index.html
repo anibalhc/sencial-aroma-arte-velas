@@ -44,6 +44,9 @@
             box-shadow: var(--shadow);
             position: relative;
             overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
         
         header::before {
@@ -127,6 +130,37 @@
         nav a:hover::after {
             width: 100%;
         }
+
+        /* Divisores y títulos de sección */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 3rem auto;
+            width: 80%;
+            max-width: 800px;
+            border: 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin: 2rem 0 1.5rem;
+            color: var(--primary);
+            position: relative;
+            font-size: 2rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
         
         /* Main Content */
         main {
@@ -141,18 +175,6 @@
             text-align: center;
             margin-bottom: 2.5rem;
             padding: 0 1rem;
-        }
-        
-        .intro h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
-        }
-        
-        .intro p {
-            max-width: 700px;
-            margin: 0 auto 1.5rem;
         }
         
         /* Gallery */
@@ -369,6 +391,24 @@
             color: #aaa;
         }
         
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 120px; /* Offset para el header fijo */
+        }
+
+        /* Efecto de aparición suave al hacer scroll */
+        section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
         /* Responsive Design */
         @media (max-width: 768px) {
             h1 {
@@ -382,6 +422,10 @@
             nav ul {
                 flex-wrap: wrap;
                 gap: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
             }
         }
         
@@ -406,6 +450,10 @@
             .social-links {
                 justify-content: center;
             }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
         }
     </style>
 </head>
@@ -424,86 +472,83 @@
     </header>
     
     <main>
-        <section class="intro" id="inicio">
-            <h2>Velas que iluminan tus sentidos</h2>
+        <!-- Sección Inicio -->
+        <section class="intro visible" id="inicio">
+            <h2 class="section-title">Velas que iluminan tus sentidos</h2>
             <p>Descubre nuestra colección de velas artesanales, creadas con los más finos ingredientes naturales para transformar tus espacios en oasis de calma y elegancia.</p>
         </section>
-        
-        <section class="gallery" id="productos">
-            <div class="card">
-                <div class="card-inner">
-                    <div class="card-front">
-                        <img src="https://github.com/anibalhc/galeria-velas/blob/main/vela1.png?raw=true" alt="Vela de Lavanda">
-                    </div>
-                    <div class="card-back">
-                        <h3>Vela de Lavanda</h3>
-                        <p>Relaja tu mente y cuerpo con el suave aroma floral de lavanda, perfecto para crear un ambiente tranquilo después de un largo día.</p>
-                        <div class="price">$24.99</div>
-                        <a href="#" class="btn">Comprar ahora</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="card">
-                <div class="card-inner">
-                    <div class="card-front">
-                        <img src="https://github.com/anibalhc/galeria-velas/blob/main/vela1c.png?raw=true" alt="Vela de Vainilla">
-                    </div>
-                    <div class="card-back">
-                        <h3>Vela de Vainilla</h3>
-                        <p>El dulce y cálido aroma de vainilla que envuelve tu hogar en una atmósfera acogedora y nostálgica.</p>
-                        <div class="price">$22.99</div>
-                        <a href="#" class="btn">Comprar ahora</a>
+
+        <hr class="section-divider">
+
+        <!-- Sección Productos -->
+        <section id="productos">
+            <h2 class="section-title">Nuestras Velas</h2>
+            <div class="gallery">
+               
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="https://github.com/anibalhc/galeria-velas/blob/main/vela1c.png?raw=true" alt="Vela de Vainilla">
+                        </div>
+                        <div class="card-back">
+                            <h3><b>DULCE TENTACIÓN ROSA</b></h3>
+                            <p>Inspirada en la suavidad de un batido de fresa, esta vela te envuelve con notas dulces que despiertan sonrisas. <br> <br> <b>Gramos</b>: 190 gr (36 horas aprox.)</p>
+                            <div class="price">$160.00 MXN</div>
+                            <a href="#" 
+                               class="btn" 
+                               target="_blank"
+                               rel="noopener noreferrer">
+                               Comprar ahora
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="card">
-                <div class="card-inner">
-                    <div class="card-front">
-                        <img src="https://github.com/anibalhc/galeria-velas/blob/main/vela1c.png?raw=true" alt="Vela de Cítricos">
-                    </div>
-                    <div class="card-back">
-                        <h3>Vela de Cítricos</h3>
-                        <p>Energiza tus espacios con esta refrescante mezcla de limón, naranja y bergamota que revitaliza el ambiente.</p>
-                        <div class="price">$21.99</div>
-                        <a href="#" class="btn">Comprar ahora</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="card">
-                <div class="card-inner">
-                    <div class="card-front">
-                        <img src="https://github.com/anibalhc/galeria-velas/blob/main/vela1.png?raw=true" alt="Vela de Sándalo">
-                    </div>
-                    <div class="card-back">
-                        <h3>Vela de Sándalo</h3>
-                        <p>Un aroma terroso y exótico que aporta profundidad y calidez a cualquier espacio, ideal para meditación.</p>
-                        <div class="price">$26.99</div>
-                        <a href="#" class="btn">Comprar ahora</a>
+                
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="https://github.com/anibalhc/galeria-velas/blob/main/vela2.jfif.png?raw=true" alt="Vela de Cítricos">
+                        </div>
+                       <div class="card-back">
+                            <h3><b>AURA AZUL</b></h3>
+                            <p>Una vela que combina la serenidad del azul marmoleado con la delicadeza de una flor azul en su cima. Perfecta para momentos de calma y contemplación. <br> <br> <b>Gramos</b>: 110 gr (20 horas aprox.)</p>
+                            <div class="price">$110.00 MXN</div>
+                            <a href="#" 
+                               class="btn" 
+                               target="_blank"
+                               rel="noopener noreferrer">
+                               Comprar ahora
+                            </a>
+                        </div>
                     </div>
                 </div>
+                
             </div>
         </section>
-        
-        <section class="features" id="nosotros">
-            <div class="feature">
-                <i class="fas fa-leaf"></i>
-                <h3>Ingredientes Naturales</h3>
-                <p>Utilizamos solo cera de soja y aceites esenciales puros para una experiencia aromática auténtica.</p>
-            </div>
-            
-            <div class="feature">
-                <i class="fas fa-hand-holding-heart"></i>
-                <h3>Hecho a Mano</h3>
-                <p>Cada vela es creada artesanalmente con atención al detalle y cuidado excepcional.</p>
-            </div>
-            
-            <div class="feature">
-                <i class="fas fa-clock"></i>
-                <h3>Duración Extendida</h3>
-                <p>Nuestras velas tienen un tiempo de combustión más largo gracias a nuestra fórmula exclusiva.</p>
+
+        <hr class="section-divider">
+
+        <!-- Sección Nosotros -->
+        <section id="nosotros">
+            <h2 class="section-title">Nuestra Esencia</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Ingredientes Naturales</h3>
+                    <p>Utilizamos solo cera de soja y aceites esenciales puros para una experiencia aromática auténtica.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Hecho a Mano</h3>
+                    <p>Cada vela es creada artesanalmente con atención al detalle y cuidado excepcional.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>Duración Extendida</h3>
+                    <p>Nuestras velas tienen un tiempo de combustión más largo gracias a nuestra fórmula exclusiva.</p>
+                </div>
             </div>
         </section>
     </main>
@@ -514,9 +559,9 @@
                 <h3>Sencial</h3>
                 <p>Aroma y Arte - Velas que transforman espacios en experiencias sensoriales únicas.</p>
                 <div class="social-links">
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <!--a href="#"><i class="fab fa-instagram"></i></a-->
+                    <a href="https://www.facebook.com/share/1AC3hKh8cb/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <!--a href="#"><i class="fab fa-pinterest-p"></i></a-->
                 </div>
             </div>
             
@@ -533,9 +578,9 @@
             <div class="footer-column">
                 <h3>Contacto</h3>
                 <ul>
-                    <li><i class="fas fa-envelope"></i> info@sencial.com</li>
-                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
-                    <li><i class="fas fa-map-marker-alt"></i> Ciudad, País</li>
+                    <li><i class="fas fa-envelope"></i> sencialaroma@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +52 228 753 8906</li>
+                    <li><i class="fas fa-map-marker-alt"></i> CDMX</li>
                 </ul>
             </div>
         </div>
@@ -544,5 +589,71 @@
             <p>&copy; 2025 Sencial - Aroma y Arte. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <script>
+    // Navegación suave con offset dinámico
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            const headerHeight = document.querySelector('header').offsetHeight;
+            
+            window.scrollTo({
+                top: targetElement.offsetTop - headerHeight - 20, // 20px extra de margen
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Observer para animación (sin cambios)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Seleccionar todos los botones de compra
+        const buyButtons = document.querySelectorAll('.card-back .btn');
+        
+        // Configuración básica
+        const whatsappNumber = '522287538906'; // Tu número con código de país
+        const baseMessage = '¡Hola! Estoy interesado en:'; // Mensaje base
+        
+        // Para cada botón
+        buyButtons.forEach(button => {
+            // Obtener el contenedor de la tarjeta trasera
+            const cardBack = button.closest('.card-back');
+            
+            // Obtener datos del producto
+            const productName = cardBack.querySelector('h3').textContent;
+            const productPrice = cardBack.querySelector('.price').textContent;
+            
+            // Crear mensaje para WhatsApp
+            const fullMessage = `${baseMessage}%0A%0A*Producto:* ${productName}%0A*Precio:* ${productPrice}%0A%0A¿Podrías darme más información?`;
+            // %0A es un salto de línea en URLs
+            
+            // Asignar el enlace de WhatsApp
+            button.href = `https://wa.me/${whatsappNumber}?text=${fullMessage}`;
+            
+            // Configurar para abrir en nueva pestaña
+            button.target = '_blank';
+            button.rel = 'noopener noreferrer';
+            
+            // Opcional: Agregar ícono de WhatsApp si no está presente
+            if (!button.querySelector('.fa-whatsapp')) {
+                button.innerHTML = `<i class="fab fa-whatsapp"></i> ${button.textContent}`;
+            }
+        });
+    });
+
+    </script>
 </body>
 </html>
